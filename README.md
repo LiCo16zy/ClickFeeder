@@ -1,75 +1,47 @@
 # ClickFeeder
 
-A client-side Fabric mod for Minecraft 26.x. Right-click with breeding food in your hand to feed eligible nearby adult animals within reach. Baby animals are ignored by default so food is not wasted speeding up growth. Automatic hotbar switching and inventory restocking keep you going without breaking flow.
+ClickFeeder is a client-side Fabric mod that lets you feed multiple animals with one right-click.
 
-## What it does
+**Supported Minecraft versions** · 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4
 
-- Hold any breeding food (wheat, carrots, seeds, beetroot, etc.)
-- Right-click into the air (the **Use Item** keybind)
-- Up to 20 eligible adult animals within a **5-block search radius** get handled per click by default
-- Animals must be visible and within normal interaction reach
-- Baby animals are skipped by default before food counting, hotbar switching, restocking, or interaction
-- Automatically switches between hotbar slots when your current stack runs out
-- Pulls matching food from your main inventory into the hotbar when needed
-- Cancels the original item-use when it handles a feed batch so edible food is not eaten after a stale target
-- Adjust the search radius and batch size in the optional settings screen
+## Usage
 
-## How it works
+Download the JAR from [GitHub Releases](https://github.com/Mxlted/ClickFeeder/releases/latest) or [Modrinth](https://modrinth.com/mod/clickfeeder) and place it in your Minecraft instance’s `mods/` folder.
 
-1. On right-click, scans for nearby adult animals that can breed with the held food
-2. Counts total available food across your inventory
-3. Feeds animals one by one, automatically restocking your hand:
-   - First uses food already in hotbar slots
-   - Then swaps food from main inventory into hotbar
-4. Briefly skips adult animals this client just fed, allowing another attempt if the server rejected it
-5. Treats clicks with no valid adult targets as normal right-clicks
-6. Stops when all valid adults are handled or food runs out
+Hold breeding food in your main hand and **right-click into the air**. For example, use wheat near cows or sheep.
+
+- By default, each click feeds up to 20 adult animals in a 5-block radius, nearest first.
+- Animals must be visible and within normal interaction reach, even if you increase the search radius. Server rules can still block feeding.
+- When a stack runs out, ClickFeeder switches to matching food in another hotbar slot or restocks from your inventory.
+- If no animals qualify, the item works as usual.
 
 ## Settings
 
-Install [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) to open the settings screen. Both are optional; without them, a fresh install uses the defaults below.
+Install [Mod Menu](https://modrinth.com/mod/modmenu) and [Cloth Config](https://modrinth.com/mod/cloth-config) for the in-game settings screen. Both are optional.
 
-| Setting | Default |
-|---------|---------|
-| Enabled | On |
-| Search radius | 5 blocks (1–8) |
-| Animals per click | 20 (1–64) |
-| Switch hotbar slots | On |
-| Restock from inventory | On |
-| Feed baby animals | Off |
-| Sneak to bypass | Off |
+You can also create or edit `config/clickfeeder.json` while Minecraft is closed. Saved settings still apply if you remove either mod.
 
-A larger search radius does not extend the server's interaction reach. Sneak to bypass lets you hold sneak to use food normally. Settings are saved in `config/clickfeeder.json` and still apply if the settings-screen mods are removed. You can also edit that file while the game is closed.
+| Setting | JSON key | Default |
+| --- | --- | --- |
+| Enabled | `enabled` | `true` |
+| Search radius (1–8 blocks) | `feedRadius` | `5` |
+| Animals per click (1–64) | `maxFeedsPerClick` | `20` |
+| Switch hotbar slots | `switchHotbar` | `true` |
+| Restock from inventory | `restockInventory` | `true` |
+| Feed baby animals | `feedBabies` | `false` |
+| Sneak to bypass | `sneakBypass` | `false` |
 
-## Requirements
+Enable **Sneak to bypass** to use food normally while sneaking.
 
-| Component | Version |
-|-----------|---------|
-| Minecraft | 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
-| Fabric Loader | 0.19.3+ |
-| Fabric API | Compatible build for your Minecraft 26.x version |
-| Java | 25 |
+## Build from source
 
-## Installation
+With JDK 25 installed, run the Gradle wrapper from the repository root.
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for your Minecraft 26.x version
-2. Download the matching [Fabric API](https://modrinth.com/mod/fabric-api) build for your Minecraft 26.x version and place it in `.minecraft/mods/`
-3. Download the latest `clickfeeder-*.jar` from [Releases](https://github.com/Mxlted/clickfeeder/releases)
-4. Place the JAR in `.minecraft/mods/`
-5. Launch the game and hold some wheat
+- **Windows** `.\gradlew.bat build`
+- **macOS and Linux** `sh ./gradlew build`
 
-## Building from source
+The mod JAR is written to `build/libs/clickfeeder-<version>.jar`.
 
-```bash
-git clone https://github.com/Mxlted/clickfeeder.git
-cd clickfeeder
-./gradlew build
-```
+---
 
-The compiled JAR will be in `build/libs/`.
-
-Requires Java 25 and a Gradle wrapper (included). The project uses Fabric Loom 1.17+ with Mojang mappings.
-
-## License
-
-MIT
+[Report an issue](https://github.com/Mxlted/ClickFeeder/issues) · [MIT license](LICENSE)
