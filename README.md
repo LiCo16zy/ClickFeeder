@@ -45,7 +45,7 @@ A larger search radius does not extend the server's interaction reach. Sneak to 
 
 | Component | Version |
 |-----------|---------|
-| Minecraft | 26.1, 26.1.1, 26.1.2, 26.2, 26.3 |
+| Minecraft | 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 |
 | Fabric Loader | 0.19.3+ |
 | Fabric API | Compatible build for your Minecraft 26.x version |
 | Java | 25 |
